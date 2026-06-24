@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>EcoEdu - Plataforma Ambiental</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f7f5;
+        color: #222;
+    }
+
+    header {
+        background: #1b5e20;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .container {
+        padding: 20px;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+    }
+
+    button {
+        background: #2e7d32;
+        color: white;
+        padding: 10px;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background: #1b5e20;
+    }
+
+    .result {
+        background: #e8f5e9;
+        padding: 15px;
+        border-left: 5px solid #2e7d32;
+        margin-top: 10px;
+    }
+
+    .warning {
+        background: #fff3e0;
+        border-left: 5px solid #ff9800;
+        padding: 15px;
+        margin-top: 10px;
+    }
+
+    .danger {
+        background: #ffebee;
+        border-left: 5px solid #f44336;
+        padding: 15px;
+        margin-top: 10px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>EcoEdu - Educación Ecológica Inteligente</h1>
+    <p>Plataforma de simulación de impacto ambiental con pensamiento computacional</p>
+</header>
+
+<div class="container">
+
+    <!-- DESCRIPCIÓN -->
+    <div class="card">
+        <h2>Descripción de la Solución</h2>
+        <p>
+        EcoEdu es una plataforma web interactiva que permite a los estudiantes de ingeniería modelar
+        problemas ambientales reales como huella de carbono, residuos industriales y eficiencia energética.
+        El sistema utiliza algoritmos de optimización para sugerir mejoras bajo criterios de residuo cero
+        y Objetivos de Desarrollo Sostenible.
+        </p>
+    </div>
+
+    <!-- ENTRADA -->
+    <div class="card">
+        <h2>Simulador EcoEdu</h2>
+
+        <label>Producción industrial</label>
+        <input type="number" id="produccion" value="500">
+
+        <label>Eficiencia del sistema (0 - 1)</label>
+        <input type="number" step="0.1" id="eficiencia" value="0.7">
+
+        <button onclick="calcular()">Ejecutar Modelo Ambiental</button>
+
+        <div id="output"></div>
+    </div>
+
+</div>
+
+<script>
+function calcular() {
+
+    let produccion = parseFloat(document.getElementById("produccion").value);
+    let eficiencia = parseFloat(document.getElementById("eficiencia").value);
+
+    let huella_carbono = produccion * 0.5 * (1 - eficiencia);
+    let residuos = produccion * 0.2 * (1 - eficiencia);
+
+    let limite = 15;
+
+    let html = "";
+
+    html += `<div class='result'>
+        <b>Huella de CO₂:</b> ${huella_carbono.toFixed(2)} <br>
+        <b>Residuos generados:</b> ${residuos.toFixed(2)}
+    </div>`;
+
+    if (residuos > limite) {
+
+        let eficiencia_requerida = 1 - (limite / (produccion * 0.2));
+
+        html += `<div class='danger'>
+            ⚠ Alerta: residuos por encima del límite permitido (${limite})<br>
+            Se recomienda aumentar la eficiencia a: <b>${eficiencia_requerida.toFixed(2)}</b>
+        </div>`;
+
+        html += `<div class='warning'>
+            💡 Sugerencia EcoEdu: Optimizar procesos, reducir consumo energético y aplicar estrategias de residuo cero.
+        </div>`;
+
+    } else {
+
+        html += `<div class='result'>
+            ✅ Los residuos están dentro del límite permitido.<br>
+            El sistema es ambientalmente eficiente.
+        </div>`;
+
+    }
+
+    document.getElementById("output").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
